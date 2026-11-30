@@ -10,8 +10,8 @@ Aplicación Android nativa (Kotlin) y Backend en Spring Boot (Java 21) desarroll
 ---
 
 ## 👥 Integrantes del Grupo
-- **[Tu Nombre]** (Desarrollo Móvil Android & Arquitectura MVVM)
-- **[Nombre de tu Compañero]** (Backend Spring Boot, Base de Datos & Pruebas)
+- **Benjamin Montanares , Sebastian Saavedra , Sebastian Orellana** (Desarrollo Móvil Android & Arquitectura MVVM)
+ (Backend Spring Boot, Base de Datos & Pruebas)
 
 ---
 
