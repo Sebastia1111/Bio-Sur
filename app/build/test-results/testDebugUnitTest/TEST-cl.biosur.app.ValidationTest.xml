@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.biosur.app.ValidationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T23:25:17" hostname="DESKTOP-H3E6JIQ" time="0.024">
+  <properties/>
+  <testcase name="testEmailFormatValidation" classname="cl.biosur.app.ValidationTest" time="0.01"/>
+  <testcase name="testTimeRangeValidation" classname="cl.biosur.app.ValidationTest" time="0.0"/>
+  <testcase name="testPasswordLengthValidation" classname="cl.biosur.app.ValidationTest" time="0.0"/>
+  <testcase name="testRutFormatting" classname="cl.biosur.app.ValidationTest" time="0.011"/>
+  <testcase name="testValidChileanRuts" classname="cl.biosur.app.ValidationTest" time="0.0"/>
+  <testcase name="testBlankInputValidationStandard" classname="cl.biosur.app.ValidationTest" time="0.0"/>
+  <testcase name="testInvalidChileanRuts" classname="cl.biosur.app.ValidationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
