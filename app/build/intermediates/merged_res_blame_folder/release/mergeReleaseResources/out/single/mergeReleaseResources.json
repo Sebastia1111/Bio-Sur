@@ -1,0 +1,174 @@
+[
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_avatar_circle.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/avatar_circle.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "cl.biosur.app-main-69:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_employee_form.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_employee_form.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_employee_list.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_employee_list.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_step_report_datetime.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/step_report_datetime.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_add.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_step_report_items.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/step_report_items.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_share.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_item_media.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/item_media.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_fab_accent_bg.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/fab_accent_bg.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/xml_file_paths.xml.flat",
+        "source": "cl.biosur.app-main-69:/xml/file_paths.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_sync.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_sync.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_item_simple.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/item_simple.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_header_gradient.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/header_gradient.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_location.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_location.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_company.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_company.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_camera.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_item_report.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/item_report.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_splash_background.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/splash_background.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_offline.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_offline.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_report.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_report.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/menu_menu_main_toolbar.xml.flat",
+        "source": "cl.biosur.app-main-69:/menu/menu_main_toolbar.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_activity_main.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/activity_main.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_login.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_login.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_report_list.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_report_list.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_step_media.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/step_media.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_user.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_user.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_edit.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_edit.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_badge_online_bg.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/badge_online_bg.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_logo.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_logo.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_item_employee.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/item_employee.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "cl.biosur.app-main-69:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/menu_bottom_nav.xml.flat",
+        "source": "cl.biosur.app-main-69:/menu/bottom_nav.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_settings.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_settings.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_theme.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_theme.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_step_report_comments.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/step_report_comments.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_badge_offline_bg.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/badge_offline_bg.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/navigation_nav_graph.xml.flat",
+        "source": "cl.biosur.app-main-69:/navigation/nav_graph.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_report_detail.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_report_detail.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_report_form.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_report_form.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/drawable_ic_delete.xml.flat",
+        "source": "cl.biosur.app-main-69:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "cl.biosur.app-release-68:/layout_fragment_company_dashboard.xml.flat",
+        "source": "cl.biosur.app-main-69:/layout/fragment_company_dashboard.xml"
+    }
+]

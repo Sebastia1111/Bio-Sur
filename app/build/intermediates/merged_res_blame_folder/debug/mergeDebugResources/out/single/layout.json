@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\item_employee.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\item_employee.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\step_report_items.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\step_report_items.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\step_report_comments.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\step_report_comments.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_report_form.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_report_form.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\step_media.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\step_media.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_company_dashboard.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_company_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\step_report_datetime.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\step_report_datetime.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\item_media.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\item_media.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_employee_form.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_employee_form.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_settings.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_employee_list.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_employee_list.xml"
+    },
+    {
+        "merged": "cl.biosur.app-mergeDebugResources-67:/layout/step_report_items.xml",
+        "source": "cl.biosur.app-main-70:/layout/step_report_items.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\item_report.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\item_report.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_report_list.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_report_list.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\item_simple.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\item_simple.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_login.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-mergeDebugResources-67:\\layout\\fragment_report_detail.xml",
+        "source": "C:\\Users\\Benjamin\\.gradle\\daemon\\8.9\\cl.biosur.app-main-70:\\layout\\fragment_report_detail.xml"
+    }
+]
