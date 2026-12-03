@@ -13,7 +13,15 @@ import cl.biosur.app.data.local.entity.ReportEntity
 import cl.biosur.app.data.local.relation.ReportWithDetails
 import cl.biosur.app.data.model.ReportStatus
 import cl.biosur.app.data.remote.BiosurApiService
+import cl.biosur.app.data.remote.EquipmentDto
+import cl.biosur.app.data.remote.MaterialDto
+import cl.biosur.app.data.remote.MediaDto
+import cl.biosur.app.data.remote.PersonnelDto
+import cl.biosur.app.data.remote.ReportRequestDto
 import kotlinx.coroutines.flow.Flow
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 
 class ReportRepository(
@@ -58,7 +66,23 @@ class ReportRepository(
         mediaDao.insertAll(media.map { it.copy(reportId = reportId) })
 
         try {
-            apiService.createReport(report.copy(id = reportId))
+            val dateStr = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault()).format(Date(report.date))
+            val dto = ReportRequestDto(
+                id = reportId,
+                title = "Informe Terreno #${reportId}",
+                date = dateStr,
+                latitude = report.latitude ?: 0.0,
+                longitude = report.longitude ?: 0.0,
+                status = report.status,
+                supervisorName = "Supervisor Terreno",
+                observations = report.comments,
+                synced = true,
+                equipment = equipment.map { EquipmentDto(it.name, it.quantity, it.notes) },
+                materials = materials.map { MaterialDto(it.name, it.quantity, it.unit) },
+                media = media.map { MediaDto(it.filePath, it.type, it.capturedAt) },
+                personnel = personnel.map { PersonnelDto(it.employeeId, it.name, it.functionInWork) }
+            )
+            apiService.createReport(dto)
         } catch (e: Exception) {
             e.printStackTrace()
         }

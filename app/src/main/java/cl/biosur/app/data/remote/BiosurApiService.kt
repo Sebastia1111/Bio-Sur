@@ -1,7 +1,6 @@
 package cl.biosur.app.data.remote
 
 import cl.biosur.app.data.local.entity.EmployeeEntity
-import cl.biosur.app.data.local.entity.ReportEntity
 import cl.biosur.app.data.local.entity.UserEntity
 import retrofit2.Response
 import retrofit2.http.*
@@ -33,13 +32,13 @@ interface BiosurApiService {
 
     // Reports
     @GET("reports")
-    suspend fun getReports(): List<ReportEntity>
+    suspend fun getReports(): List<ReportRequestDto>
 
     @GET("reports/{id}")
-    suspend fun getReportById(@Path("id") id: Long): Response<ReportEntity>
+    suspend fun getReportById(@Path("id") id: Long): Response<ReportRequestDto>
 
     @POST("reports")
-    suspend fun createReport(@Body report: ReportEntity): ReportEntity
+    suspend fun createReport(@Body report: ReportRequestDto): ReportRequestDto
 
     @DELETE("reports/{id}")
     suspend fun deleteReport(@Path("id") id: Long): Response<Void>
