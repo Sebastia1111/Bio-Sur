@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="bg_app">#FFF6F8FB</color>
+    <color name="bg_card">#FFFFFFFF</color>
+    <color name="blue_deep">#FF0D2A4E</color>
+    <color name="blue_light">#FF3A78C9</color>
+    <color name="blue_pale">#FFE8F1FB</color>
+    <color name="blue_primary">#FF134E8E</color>
+    <color name="blue_primary_dark">#FF0A3262</color>
+    <color name="divider">#FFE4E7EC</color>
+    <color name="error">#FFD92D20</color>
+    <color name="info">#FF2E90FA</color>
+    <color name="orange_dark">#FFE5570A</color>
+    <color name="orange_light">#FFFF9259</color>
+    <color name="orange_pale">#FFFFEDE0</color>
+    <color name="orange_primary">#FFFF6B1A</color>
+    <color name="outline">#FFD0D5DD</color>
+    <color name="splash_bg">#FF0D2A4E</color>
+    <color name="success">#FF12B76A</color>
+    <color name="text_hint">#FF98A2B3</color>
+    <color name="text_primary">#FF101828</color>
+    <color name="text_secondary">#FF475467</color>
+    <color name="warning">#FFF79009</color>
+    <color name="white">#FFFFFFFF</color>
+    <dimen name="avatar_size">48dp</dimen>
+    <dimen name="btn_height">52dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+    <dimen name="logo_size">120dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_headline">24sp</dimen>
+    <dimen name="text_huge">32sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_logout">Cerrar sesión</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_share">Compartir</string>
+    <string name="add_item">Agregar</string>
+    <string name="app_name">BIOSUR</string>
+    <string name="app_subtitle">Baños Químicos Sanitarios</string>
+    <string name="app_tagline">Supervisión de obras en terreno</string>
+    <string name="dashboard_pending_sync">Pendientes de sincronizar</string>
+    <string name="dashboard_recent_reports">Informes recientes</string>
+    <string name="dashboard_supervisors">Supervisores</string>
+    <string name="dashboard_title">Panel Empresa</string>
+    <string name="dashboard_total_employees">Empleados activos</string>
+    <string name="dashboard_total_reports">Total informes</string>
+    <string name="default_company_email">admin@biosur.cl</string>
+    <string name="default_company_password">biosur2024</string>
+    <string name="employee_active">Activo</string>
+    <string name="employee_email">Correo</string>
+    <string name="employee_empty">No hay empleados. La empresa debe crearlos.</string>
+    <string name="employee_list">Empleados</string>
+    <string name="employee_name">Nombre completo</string>
+    <string name="employee_new">Nuevo empleado</string>
+    <string name="employee_phone">Teléfono</string>
+    <string name="employee_role">Cargo</string>
+    <string name="employee_rut">RUT</string>
+    <string name="employee_saved">Empleado guardado</string>
+    <string name="equipment_name">Nombre del equipo</string>
+    <string name="equipment_quantity">Cantidad</string>
+    <string name="location_acquired">Ubicación: %1$s, %2$s</string>
+    <string name="location_acquiring">Obteniendo ubicación…</string>
+    <string name="location_capture">Capturar ubicación</string>
+    <string name="location_disabled">GPS desactivado. Actívalo para registrar ubicación.</string>
+    <string name="login_button">Ingresar</string>
+    <string name="login_email_hint">Correo electrónico</string>
+    <string name="login_error_credentials">Correo o contraseña incorrectos</string>
+    <string name="login_error_empty">Completa todos los campos</string>
+    <string name="login_hint_company_account">Tu cuenta fue entregada por la empresa BIOSUR</string>
+    <string name="login_password_hint">Contraseña</string>
+    <string name="login_title">Iniciar Sesión</string>
+    <string name="material_name">Nombre del material</string>
+    <string name="material_quantity">Cantidad</string>
+    <string name="material_unit">Unidad</string>
+    <string name="media_add_comment">Comentario de la evidencia</string>
+    <string name="media_empty">Sin evidencias adjuntas</string>
+    <string name="media_pick_gallery">Desde galería</string>
+    <string name="media_record_video">Grabar video</string>
+    <string name="media_take_photo">Tomar foto</string>
+    <string name="nav_dashboard">Panel</string>
+    <string name="nav_employees">Empleados</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="nav_reports">Informes</string>
+    <string name="notif_channel_location">Captura de ubicación</string>
+    <string name="notif_channel_sync">Sincronización</string>
+    <string name="notif_location_text">BIOSUR está registrando ubicación de la obra</string>
+    <string name="notif_sync_text">Sincronizando informes pendientes…</string>
+    <string name="offline_mode">Modo offline</string>
+    <string name="offline_pending">Pendiente de sincronización</string>
+    <string name="offline_status_online">Conectado</string>
+    <string name="offline_synced">Sincronizado</string>
+    <string name="permission_camera_rationale">Se necesita la cámara para capturar fotos/videos del trabajo.</string>
+    <string name="permission_location_rationale">Se necesita ubicación para registrar dónde se realizó el trabajo.</string>
+    <string name="permission_storage_rationale">Se necesita almacenamiento para exportar los informes.</string>
+    <string name="personnel_name">Nombre del personal</string>
+    <string name="personnel_role">Función</string>
+    <string name="report_empty">Aún no hay informes. Crea el primero.</string>
+    <string name="report_export_json">Exportar JSON</string>
+    <string name="report_export_pdf">Exportar PDF</string>
+    <string name="report_field_comments">Comentarios del trabajo</string>
+    <string name="report_field_date">Fecha</string>
+    <string name="report_field_end_time">Hora de término</string>
+    <string name="report_field_equipment">Equipos utilizados</string>
+    <string name="report_field_location">Ubicación GPS</string>
+    <string name="report_field_materials">Materiales utilizados</string>
+    <string name="report_field_media">Evidencias (fotos/videos)</string>
+    <string name="report_field_personnel">Personal participante</string>
+    <string name="report_field_start_time">Hora de inicio</string>
+    <string name="report_list">Informes</string>
+    <string name="report_new">Nuevo informe</string>
+    <string name="report_save">Guardar informe</string>
+    <string name="report_saved">Informe guardado correctamente</string>
+    <string name="report_step_1">Fecha y horas</string>
+    <string name="report_step_2">Multimedia</string>
+    <string name="report_step_3">Materiales</string>
+    <string name="report_step_4">Equipos</string>
+    <string name="report_step_5">Personal</string>
+    <string name="report_step_6">Comentarios</string>
+    <string name="role_company">Empresa</string>
+    <string name="role_supervisor">Supervisor</string>
+    <style name="TextAppearance.BIOSUR.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.BIOSUR.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/blue_deep</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.BIOSUR.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Theme.BIOSUR" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorPrimaryVariant">@color/blue_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/blue_pale</item>
+        <item name="colorOnPrimaryContainer">@color/blue_deep</item>
+
+        
+        <item name="colorSecondary">@color/orange_primary</item>
+        <item name="colorSecondaryVariant">@color/orange_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/orange_pale</item>
+        <item name="colorOnSecondaryContainer">@color/orange_dark</item>
+
+        
+        <item name="android:colorBackground">@color/bg_app</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/blue_pale</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        
+        <item name="colorOutline">@color/outline</item>
+
+        
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/white</item>
+
+        
+        <item name="android:statusBarColor">@color/blue_deep</item>
+        <item name="android:navigationBarColor">@color/blue_deep</item>
+        <item name="android:windowLightStatusBar" ns1:targetApi="m">false</item>
+
+        
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.BIOSUR.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.BIOSUR.Title</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.BIOSUR.Body</item>
+
+        
+        <item name="materialCardViewStyle">@style/Widget.BIOSUR.CardView</item>
+        <item name="textInputStyle">@style/Widget.BIOSUR.TextInputLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.BIOSUR.BottomNavigationView</item>
+    </style>
+    <style name="Theme.BIOSUR.Splash" parent="Theme.BIOSUR">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@color/splash_bg</item>
+    </style>
+    <style name="Widget.BIOSUR.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.BIOSUR.BottomNavigationView.ItemActiveIndicator</item>
+        <item name="itemIconTint">@color/blue_primary</item>
+        <item name="itemTextColor">@color/blue_primary</item>
+        <item name="backgroundTint">@color/white</item>
+        <item name="elevation">8dp</item>
+    </style>
+    <style name="Widget.BIOSUR.BottomNavigationView.ItemActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/blue_pale</item>
+    </style>
+    <style name="Widget.BIOSUR.Button.Accent" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/orange_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Widget.BIOSUR.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/blue_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+    <style name="Widget.BIOSUR.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/blue_primary</item>
+        <item name="android:textColor">@color/blue_primary</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Widget.BIOSUR.CardView" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">16dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/divider</item>
+    </style>
+    <style name="Widget.BIOSUR.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/blue_primary</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="hintTextColor">@color/blue_primary</item>
+    </style>
+</resources>
