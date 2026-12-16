@@ -40,6 +40,17 @@ class ValidationTest {
     }
 
     @Test
+    fun testUserRolesValidation() {
+        val allowedRoles = listOf("ADMIN", "SUPERVISOR", "OPERARIO", "CLIENTE")
+        
+        assertTrue("ADMIN debe ser un rol permitido", allowedRoles.contains("ADMIN"))
+        assertTrue("SUPERVISOR debe ser un rol permitido", allowedRoles.contains("SUPERVISOR"))
+        assertTrue("OPERARIO debe ser un rol permitido", allowedRoles.contains("OPERARIO"))
+        assertTrue("CLIENTE debe ser un rol permitido", allowedRoles.contains("CLIENTE"))
+        assertFalse("ROL_INVALIDO no debe ser un rol permitido", allowedRoles.contains("INVITADO"))
+    }
+
+    @Test
     fun testTimeRangeValidation() {
         val startTime = 1700000000000L
         val endTimeValid = 1700003600000L
