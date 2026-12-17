@@ -52,7 +52,7 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 * **Lenguaje y UI:** Kotlin moderno, **Jetpack Compose** y **Material Design 3**, combinados con vistas tradicionales y `ViewBinding` para asegurar interoperabilidad segura.
 * **Patrón Arquitectónico:** **MVVM estricto** (*Model-View-ViewModel*) junto al patrón Repositorio.
 * **Programación Orientada a Objetos (POO):** Uso de clases selladas (`Sealed Class`) como `Resource<T>` (`Success`, `Error`, `Loading`) y jerarquía de roles para el manejo polimórfico de estados asíncronos de red y base de datos.
-* **Validaciones Desacopladas:** Toda la lógica de validación de formularios reside en `AuthViewModel` y `ReportViewModel` utilizando `StateFlow`, comunicando visualmente los errores e íconos de advertencia en la UI mediante `AnimatedVisibility`.
+* **Validaciones Desacopladas:** Toda la lógica de validation de formularios reside en `AuthViewModel` y `ReportViewModel` utilizando `StateFlow`, comunicando visualmente los errores e íconos de advertencia en la UI mediante `AnimatedVisibility`.
 * **Animaciones y Control de Excepciones:** Integración de animaciones fluidas (`AnimatedVisibility`, `animateContentSize`) y bloques `try-catch` controlados en los repositorios para garantizar resiliencia ante caídas de red.
 
 ### B. Persistencia Local vs. Remota
@@ -74,7 +74,7 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 2. **Ubicación GPS (`FusedLocationProviderClient`):**
 
    * Utilizada para georreferenciar automáticamente la latitud y longitud exacta donde se emite cada informe de terreno.
-   * *Permisos:* Requiere `android.permission.ACCESS_FINE_LOCATION` y `android.permission.ACCESS_COARSE_LOCATION`. Los datos de geoposición se inyectan directamente en la entidad del informe.
+   * *Permisos:* Requiere `android.permission.ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`. Los datos de geoposición se inyectan directamente en la entidad del informe.
 
 ## 5\. Documentación de Endpoints (Propios y API Externa)
 
@@ -96,7 +96,7 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 |`DELETE`|`/api/employees/{id}`|Eliminar empleado del sistema.|
 |`GET`|`/api/reports`|Listar todos los informes de terreno.|
 |`GET`|`/api/reports/{id}`|Obtener detalle completo de un informe (con equipos, materiales, multimedia y personal).|
-|`POST`|`/api/reports`|Sincronizar y registrar un nuevo informe de terreno.|
+|`POST`|`/api/reports`|Sencronizar y registrar un nuevo informe de terreno.|
 |`PUT`|`/api/reports/{id}`|Actualizar contenido, estado u observaciones de un informe existente.|
 |`DELETE`|`/api/reports/{id}`|Eliminar informe de terreno.|
 
@@ -115,7 +115,7 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 ## 7\. Generación del APK Firmado y Configuración
 
 * **Configuración (`app/build.gradle.kts`):** Se configuró el bloque `signingConfigs` vinculado al `buildType` de `release` utilizando una llave privada criptográfica de seguridad.
-* **Ubicación del Archivo de Firma (`.jks`):** `[Ej: app/key.jks]`
+* **Ubicación del Archivo de Firma (`.jks`):** `C:/Users/Benjamin/Downloads/biosur-backend/clave-biosur-nueva.jks`
 * **Ubicación del Instalador (`.apk` firmado):** `app/release/app-release.apk`
 * **Comando de Generación:**
 
@@ -138,4 +138,4 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 
    * En Android Studio, haz clic derecho sobre la carpeta `src/test` y selecciona **Run Tests** (o ejecuta `./gradlew test` en terminal).
 
-*Documentación técnica redactada para DSY1105 — Duoc UC*
+*Documentación técnica redactada para Duoc UC — DSY1105*
