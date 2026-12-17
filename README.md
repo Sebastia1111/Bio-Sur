@@ -113,11 +113,14 @@ El sistema implementa un control de acceso basado en **4 roles estrictamente dif
 * **Estrategia:** Se probaron de manera aislada las validaciones de formularios en ViewModels, reglas de negocio críticas (como el algoritmo de validación del RUT chileno y longitud de contraseñas), y las respuestas mockeadas de éxito/error de los repositorios frente a excepciones de red.
 
 ## 7\. Generación del APK Firmado y Configuración
+## APK Firmado
 
-* **Configuración (`app/build.gradle.kts`):** Se configuró el bloque `signingConfigs` vinculado al `buildType` de `release` utilizando una llave privada criptográfica de seguridad.
-* **Ubicación del Archivo de Firma (`.jks`):** `\[Ej: app/key.jks]`
-* **Ubicación del Instalador (`.apk` firmado):** `app/release/app-release.apk`
-* **Comando de Generación:**
+* **Configuración (`app/build.gradle.kts`):** Bloque `signingConfigs` vinculado al `buildType` de `release`.
+* **Ubicación del archivo de firma (`.jks`):** `C:/Users/Benjamin/Downloads/biosur-backend/clave-biosur-nueva.jks`
+* **Ubicación del APK firmado:** `app/release/app-release.apk`
+* **Comando de generación:**
+  ```bash
+  ./gradlew assembleRelease
 
 ```
   ./gradlew assembleRelease
