@@ -1,89 +1,132 @@
-# BIOSUR App — Supervisión de Baños Químicos Sanitarios & Microservicios Cloud
-
-Aplicación Android nativa (Kotlin) y Backend en Spring Boot (Java 21) desarrollada para la evaluación **DSY1105**, permitiendo el registro offline/online de informes de terreno, gestión de empleados y supervisión centralizada.
-
-> **Stack Tecnológico:**
-> - **Móvil (Cliente):** Kotlin · MVVM · Room (SQLite Offline-First) · Retrofit & OkHttp · Material 3 · Coroutines/Flow · CameraX · FusedLocationProvider.
-> - **Backend (Servidor):** Java 21 · Spring Boot 3.x · Spring Data JPA · H2 / PostgreSQL.
-> - **Testing:** JUnit 4 · Pruebas Unitarias de Lógica y Validaciones.
+# 🌿 BIOSURApp — Informe Técnico y Documentación Final
+**Asignatura:** Desarrollo de Aplicaciones Móviles (`DSY1105`) — Evaluación Final Transversal  
+**Institución:** Duoc UC  
 
 ---
 
-## 👥 Integrantes del Grupo
-- **[Tu Nombre]** (Desarrollo Móvil Android & Arquitectura MVVM)
-- **[Nombre de tu Compañero]** (Backend Spring Boot, Base de Datos & Pruebas)
+## 1. Portada y Datos del Proyecto
+
+* **Nombre de la Aplicación:** `BIOSURApp`
+* **Descripción del Problema:** Las empresas de servicios sanitarios y ambientales en terreno (como el mantenimiento y supervisión de baños químicos) enfrentan grandes desafíos operativos debido a la desconexión en zonas rurales o alejadas, la pérdida de información en papel, la falta de trazabilidad del personal y la ausencia de comunicación en tiempo real entre los supervisores en terreno y la gerencia central. **BIOSURApp** resuelve esta problemática mediante un sistema integral cliente-servidor con enfoque *Offline-First*, permitiendo registrar informes geolocalizados, gestionar personal, adjuntar evidencia fotográfica y sincronizar operaciones de forma centralizada.
+* **Integrantes del Equipo:**
+  * Integrante 1: `[Nombre Completo del Estudiante 1]` — N° de Equipo: `[XX]`
+  * Integrante 2: `[Nombre Completo del Estudiante 2]` — N° de Equipo: `[XX]`
+* **Enlaces de Interés:**
+  * Repositorio GitHub (App Android): `https://github.com/Sebastia1111/Bio-Sur`
+  * Repositorio GitHub (Backend Spring Boot): `https://github.com/Sebastia1111/biosur-backend`
+  * Tablero Trello del Proyecto: `[Enlace a tu tablero Trello]`
 
 ---
 
-## 🌐 Tabla de Endpoints (Microservicios & API Externa)
+## 2. Funcionalidades Principales y Control de Acceso (RBAC - Roles)
 
-### 1. Microservicios Backend (Spring Boot — `http://localhost:8080/api/`)
+El sistema implementa un control de acceso basado en roles estrictamente diferenciados que adaptan dinámicamente la navegación y los permisos:
+
+1. **`ADMIN` (Administrador / Empresa):**
+   - **Vistas:** Acceso total a las 4 pestañas de la barra de navegación inferior (*Informes*, *Empleados*, *Panel Empresa*, *Ajustes*).
+   - **Permisos:** Control absoluto. Es el único rol autorizado para crear cuentas de supervisores y gestionar (crear, editar, eliminar) el catálogo de empleados.
+2. **`SUPERVISOR` (Supervisor de Terreno):**
+   - **Vistas:** Acceso a *Informes*, *Empleados* (modo solo lectura) y *Ajustes*. El panel de empresa está oculto.
+   - **Permisos:** Puede crear, editar y visualizar informes de terreno completos (selección de equipos, personal, GPS y cámara).
+3. **`OPERARIO` (Personal Operativo):**
+   - **Vistas:** Acceso únicamente a *Informes* y *Ajustes*.
+   - **Permisos:** Puede visualizar sus labores y crear nuevos informes de terreno en su área asignada.
+4. **`CLIENTE` (Auditor / Veedor Externo):**
+   - **Vistas:** Acceso únicamente a *Informes* y *Ajustes*.
+   - **Permisos:** Modo de **solo lectura estricto**. Los botones de creación de nuevos informes están ocultos, permitiendo exclusivamente la consulta y auditoría de los servicios emitidos.
+
+### Flujos de Gestión de Cuenta y Terreno
+* **Autenticación y Perfil:** Pantallas integradas en Jetpack Compose para *Login*, *Registro de Usuario* (con selector interactivo de roles), *Recuperación de Contraseña* y *Modificación de Perfil*.
+* **Nuevo Informe de Terreno (*Wizard*):** Asistente guiado por pasos que captura fecha/hora, ubicación GPS automática, selección dinámica de equipos desde el catálogo local de Room, captura de evidencias fotográficas con la cámara, comentarios generales y visualización en tiempo real de una galería de fotos en miniatura antes de confirmar el reporte.
+
+---
+
+## 3. Arquitectura Técnica y Tecnologías
+
+### A. Frontend Móvil (Android)
+* **Lenguaje y UI:** Kotlin moderno, **Jetpack Compose** y **Material Design 3**, combinados con vistas tradicionales y `ViewBinding` para asegurar interoperabilidad segura.
+* **Patrón Arquitectónico:** **MVVM estricto** (*Model-View-ViewModel*) junto al patrón Repositorio.
+* **Programación Orientada a Objetos (POO):** Uso avanzado de clases selladas (`Sealed Class`) como `Resource<T>` (`Success`, `Error`, `Loading`) para el manejo polimórfico de estados asíncronos de red y base de datos.
+* **Validaciones Desacopladas:** Toda la lógica de validación de formularios reside en el `AuthViewModel` y `ReportViewModel` utilizando `StateFlow`, comunicando visualmente los errores e íconos de advertencia en la UI mediante `AnimatedVisibility`.
+* **Animaciones y Control de Excepciones:** Integración de animaciones fluidas (`AnimatedVisibility`, `animateContentSize`) y bloques `try-catch` controlados en los repositorios para garantizar resiliencia ante caídas de red.
+
+### B. Persistencia Local vs. Remota
+* **Base de Datos Local (Room / SQLite):** Funciona como caché primaria (*Offline-First*). Almacena el catálogo de empleados, equipos, materiales y borradores de informes directamente en el dispositivo, permitiendo operar sin conexión a internet en faenas rurales.
+* **Base de Datos Remota (Spring Boot / JPA):** Persistencia centralizada en el servidor corporativo. Los repositorios intentan sincronizar en tiempo real mediante Retrofit y respaldan de forma transparente en Room ante cualquier interrupción de conectividad.
+
+### C. Backend (Microservicios)
+* **Stack:** Java 21, Spring Boot 3.2.5, Spring Data JPA, H2 Database (en memoria para desarrollo y pruebas).
+* **Características:** Configurado con mapeo relacional de entidades en cascada, soporte CORS y manejo global de excepciones mediante controladores REST estándar.
+
+---
+
+## 4. Recursos Nativos del Dispositivo
+
+1. **Cámara (CameraX):** 
+   - Utilizada en el asistente de informes para capturar evidencia fotográfica en terreno de forma nativa.
+   - *Permisos:* Requiere `android.permission.CAMERA` solicitada en tiempo de ejecución. Las imágenes se almacenan en el almacenamiento interno de la app y se vinculan a la base de datos mediante `MediaEntity`.
+2. **Ubicación GPS (FusedLocationProviderClient):** 
+   - Utilizada para georreferenciar automáticamente la latitud y longitud exacta donde se emite cada informe de terreno.
+   - *Permisos:* Requiere `android.permission.ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`. Los datos de geoposición se inyectan directamente en la entidad del informe.
+
+---
+
+## 5. Documentación de Endpoints (Propios y API Externa)
+
+### A. Microservicios Backend (Spring Boot — `http://localhost:8080/api/`)
 | Método | Endpoint | Descripción |
 |---|---|---|
-| `GET` | `/api/users` | Lista todos los usuarios del sistema |
-| `POST` | `/api/users/login` | Valida credenciales de inicio de sesión |
-| `POST` | `/api/users` | Registra un nuevo usuario / supervisor |
-| `GET` | `/api/employees` | Obtiene el listado de empleados |
-| `POST` | `/api/employees` | Registra un nuevo empleado |
-| `PUT` | `/api/employees/{id}` | Actualiza los datos de un empleado |
-| `DELETE` | `/api/employees/{id}` | Elimina un empleado |
-| `GET` | `/api/reports` | Lista todos los informes de terreno |
-| `GET` | `/api/reports/{id}` | Obtiene el detalle completo de un informe |
-| `POST` | `/api/reports` | Sincroniza / crea un informe nuevo |
-| `DELETE` | `/api/reports/{id}` | Elimina un informe |
+| `POST` | `/api/users/login` | Validar credenciales de acceso y retornar rol |
+| `POST` | `/api/users/register` | Registrar nuevo usuario (email, passwordHash, fullName, phone, role) |
+| `POST` | `/api/users/recover-password` | Restablecer contraseña de usuario (email, newPassword) |
+| `PUT` | `/api/users/{id}` | Actualizar perfil de usuario (fullName, phone, role) |
+| `GET` | `/api/users` | Listar todos los usuarios del sistema |
+| `GET` | `/api/employees` | Listar empleados registrados |
+| `POST` | `/api/employees` | Crear nuevo empleado en catálogo |
+| `PUT` | `/api/employees/{id}` | Actualizar datos de empleado |
+| `DELETE` | `/api/employees/{id}` | Eliminar empleado del sistema |
+| `GET` | `/api/reports` | Listar todos los informes de terreno |
+| `GET` | `/api/reports/{id}` | Obtener detalle completo de un informe (con equipos, materiales, multimedia y personal) |
+| `POST` | `/api/reports` | Sencronizar y registrar un nuevo informe de terreno |
+| `DELETE` | `/api/reports/{id}` | Eliminar informe de terreno |
 
-### 2. API Externa (Open-Meteo Weather API — `https://api.open-meteo.com/`)
-| Método | Endpoint | Descripción |
-|---|---|---|
-| `GET` | `/v1/forecast` | Obtiene el clima actual según latitud y longitud para los informes en terreno |
-
----
-
-## 🚀 Pasos para Ejecutar el Proyecto
-
-### A. Levantar el Backend (Spring Boot)
-1. Abre el proyecto backend **`biosur-backend`** en IntelliJ IDEA.
-2. Ejecuta la clase principal `BiosurBackendApplication.java` o ejecuta en la terminal:
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-3. El servidor iniciará en el puerto `8080`. Puedes revisar la consola H2 en `http://localhost:8080/h2-console`.
-
-### B. Ejecutar la App Android (BIOSURApp)
-1. Abre la carpeta `BIOSURApp` en **Android Studio**.
-2. Espera a que Gradle sincronice todas las dependencias.
-3. Conecta un emulador Android (con API 26+) y presiona **Run (▶)**.
-4. La app se conectará automáticamente al backend mediante `http://10.0.2.2:8080/api/`.
-
-> **Cuentas por defecto (precargadas al iniciar):**
-> - **Empresa:** `admin@biosur.cl` | Contraseña: `biosur2024`
-> - **Supervisor:** `supervisor@biosur.cl` | Contraseña: `biosur2024`
+### B. Consumo de API Externa (Open-Meteo Weather API)
+* **Servicio:** `ExternalApiService` (`https://api.open-meteo.com/`)
+* **Endpoint:** `GET /v1/forecast?latitude={lat}&longitude={lon}&current_weather=true`
+* **Propósito:** Consulta independiente y desacoplada de los microservicios propios, utilizada para obtener las condiciones meteorológicas en tiempo real de la ubicación GPS del terreno donde se realiza la inspección.
 
 ---
 
-## 📦 Generación de APK Firmado (`.jks`)
+## 6. Pruebas Unitarias ($\ge$ 80% de Cobertura Lógica)
 
-Para generar el instalador oficial firmado de la aplicación para su entrega:
-
-1. En Android Studio, ve al menú superior: **Build** ➔ **Generate Signed Bundle / APK...**
-2. Selecciona **APK** y haz clic en **Next**.
-3. En **Key store path**, haz clic en *Create new...* para generar tu archivo de llave privada (`.jks`):
-   - **Key store path:** `C:\Users\TuUsuario\biosur-release-key.jks`
-   - **Password:** Contraseña segura (ej: `biosur2024*`)
-   - **Alias:** `biosur_key`
-   - **Validity (years):** `25`
-   - **Certificate:** Tu nombre y organización.
-4. Selecciona la contraseña recién creada y haz clic en **Next**.
-5. Selecciona el build variant **`release`** y marca las opciones:
-   - `V1 (Jar Signature)`
-   - `V2 (Full APK Signature Scheme)`
-6. Haz clic en **Finish**.
-7. Android Studio compilará y generará el archivo firmado en:
-   `app/release/app-release.apk`
+* **Herramientas:** JUnit 4 y MockK.
+* **Ubicación:** `src/test/java/cl/biosur/app/` (`ValidationTest.kt`, `AuthViewModelTest.kt`).
+* **Estrategia:** Se probaron de manera aislada las validaciones de formularios en ViewModels, reglas de negocio críticas (como el algoritmo de validación del RUT chileno y longitud de contraseñas), y las respuestas mockeadas de éxito/error de los repositorios frente a excepciones de red.
 
 ---
 
-## 📋 Evidencias & Trello
-- **Tablero Trello del Proyecto:** [Enlace a tu Trello aquí]
-- **Evidencia APK Firmado:** Archivo `app-release.apk` ubicado en la carpeta release del proyecto.
-- **Pruebas Unitarias:** Ejecutadas y aprobadas exitosamente (`ValidationTest`).
+## 7. Generación del APK Firmado y Configuración
+
+* **Configuración (`app/build.gradle.kts`):** Se configuró el bloque `signingConfigs` vinculado al build type de `release` utilizando una llave privada criptográfica de seguridad (`key.jks`).
+* **Ubicación del Instalador:** `app/release/app-release.apk`.
+* **Comando de Generación:**
+  ```bash
+  ./gradlew assembleRelease
+  ```
+
+---
+
+## 8. Instrucciones de Ejecución Paso a Paso
+
+1. **Levantar el Backend (Spring Boot):**
+   - Abre la carpeta `biosur-backend` en **IntelliJ IDEA**.
+   - Ejecuta la clase principal `BiosurBackendApplication.java` (o en la terminal ejecuta `./mvnw spring-boot:run`). El servidor iniciará en el puerto `8080`.
+2. **Ejecutar la App Móvil (Android Studio):**
+   - Abre la carpeta `BIOSURApp` en **Android Studio**.
+   - Espera a que Gradle sincronice las dependencias.
+   - Ejecuta la app en un emulador Android (API 26+) usando la dirección de red del emulador `http://10.0.2.2:8080/api/`.
+3. **Ejecutar Pruebas Unitarias:**
+   - En Android Studio, haz clic derecho sobre la carpeta `src/test` y selecciona **Run Tests**.
+
+---
+*Documentación técnica redactada para DSY1105 — Duoc UC*

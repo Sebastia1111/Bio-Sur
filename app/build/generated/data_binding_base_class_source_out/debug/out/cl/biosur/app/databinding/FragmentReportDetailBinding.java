@@ -9,12 +9,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import cl.biosur.app.R;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -30,7 +30,7 @@ public final class FragmentReportDetailBinding implements ViewBinding {
   public final MaterialButton btnExportPdf;
 
   @NonNull
-  public final MaterialButton btnViewMedia;
+  public final RecyclerView detailMediaRecycler;
 
   @NonNull
   public final TextView detailSummary;
@@ -39,24 +39,24 @@ public final class FragmentReportDetailBinding implements ViewBinding {
   public final LinearLayout exportBar;
 
   @NonNull
-  public final MaterialCardView materialsCard;
+  public final MaterialToolbar toolbar;
 
   @NonNull
-  public final MaterialToolbar toolbar;
+  public final TextView tvDetailNoMedia;
 
   private FragmentReportDetailBinding(@NonNull ConstraintLayout rootView,
       @NonNull MaterialButton btnExportJson, @NonNull MaterialButton btnExportPdf,
-      @NonNull MaterialButton btnViewMedia, @NonNull TextView detailSummary,
-      @NonNull LinearLayout exportBar, @NonNull MaterialCardView materialsCard,
-      @NonNull MaterialToolbar toolbar) {
+      @NonNull RecyclerView detailMediaRecycler, @NonNull TextView detailSummary,
+      @NonNull LinearLayout exportBar, @NonNull MaterialToolbar toolbar,
+      @NonNull TextView tvDetailNoMedia) {
     this.rootView = rootView;
     this.btnExportJson = btnExportJson;
     this.btnExportPdf = btnExportPdf;
-    this.btnViewMedia = btnViewMedia;
+    this.detailMediaRecycler = detailMediaRecycler;
     this.detailSummary = detailSummary;
     this.exportBar = exportBar;
-    this.materialsCard = materialsCard;
     this.toolbar = toolbar;
+    this.tvDetailNoMedia = tvDetailNoMedia;
   }
 
   @Override
@@ -98,9 +98,9 @@ public final class FragmentReportDetailBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.btn_view_media;
-      MaterialButton btnViewMedia = ViewBindings.findChildViewById(rootView, id);
-      if (btnViewMedia == null) {
+      id = R.id.detail_media_recycler;
+      RecyclerView detailMediaRecycler = ViewBindings.findChildViewById(rootView, id);
+      if (detailMediaRecycler == null) {
         break missingId;
       }
 
@@ -116,20 +116,20 @@ public final class FragmentReportDetailBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.materials_card;
-      MaterialCardView materialsCard = ViewBindings.findChildViewById(rootView, id);
-      if (materialsCard == null) {
-        break missingId;
-      }
-
       id = R.id.toolbar;
       MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
         break missingId;
       }
 
+      id = R.id.tv_detail_no_media;
+      TextView tvDetailNoMedia = ViewBindings.findChildViewById(rootView, id);
+      if (tvDetailNoMedia == null) {
+        break missingId;
+      }
+
       return new FragmentReportDetailBinding((ConstraintLayout) rootView, btnExportJson,
-          btnExportPdf, btnViewMedia, detailSummary, exportBar, materialsCard, toolbar);
+          btnExportPdf, detailMediaRecycler, detailSummary, exportBar, toolbar, tvDetailNoMedia);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

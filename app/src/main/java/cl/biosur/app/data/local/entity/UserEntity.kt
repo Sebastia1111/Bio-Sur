@@ -14,6 +14,7 @@ data class UserEntity(
     val email: String,
     val passwordHash: String,
     val fullName: String,
+    val phone: String? = null,
     val role: String,           // UserRole.value
     val active: Boolean = true,
     val createdAt: Long = System.currentTimeMillis()

@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -17,6 +16,7 @@ import cl.biosur.app.MainActivity
 import cl.biosur.app.R
 import cl.biosur.app.databinding.FragmentCompanyDashboardBinding
 import cl.biosur.app.ui.report.ReportAdapter
+import cl.biosur.app.util.SessionManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
@@ -40,6 +40,10 @@ class CompanyDashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val role = SessionManager.currentRole()?.uppercase() ?: "SUPERVISOR"
+        val isCompanyOrAdmin = role == "COMPANY" || role == "ADMIN"
+        binding.btnCreateSupervisor.visibility = if (isCompanyOrAdmin) View.VISIBLE else View.GONE
 
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {

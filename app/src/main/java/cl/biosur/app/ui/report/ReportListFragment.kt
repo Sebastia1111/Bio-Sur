@@ -15,6 +15,7 @@ import cl.biosur.app.MainActivity
 import cl.biosur.app.R
 import cl.biosur.app.databinding.FragmentReportListBinding
 import cl.biosur.app.util.OfflineManager
+import cl.biosur.app.util.SessionManager
 import kotlinx.coroutines.launch
 
 
@@ -34,6 +35,13 @@ class ReportListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val role = SessionManager.currentRole()?.uppercase() ?: "SUPERVISOR"
+        val isClient = role == "CLIENTE"
+
+        // El cliente tiene modo solo lectura y no puede crear informes
+        binding.addButton.visibility = if (isClient) View.GONE else View.VISIBLE
+        binding.btnCreateEmpty.visibility = if (isClient) View.GONE else View.VISIBLE
 
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {

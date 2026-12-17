@@ -14,6 +14,15 @@ interface BiosurApiService {
     @POST("users/login")
     suspend fun login(@Body user: UserEntity): Response<UserEntity>
 
+    @POST("users/register")
+    suspend fun register(@Body user: UserEntity): UserEntity
+
+    @POST("users/recover-password")
+    suspend fun recoverPassword(@Body body: PasswordRecoveryDto): Response<Void>
+
+    @PUT("users/{id}")
+    suspend fun updateUser(@Path("id") id: Long, @Body body: UserUpdateDto): Response<UserEntity>
+
     @POST("users")
     suspend fun createUser(@Body user: UserEntity): UserEntity
 

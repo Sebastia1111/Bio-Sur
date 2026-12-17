@@ -3,6 +3,7 @@ package cl.biosur.app.ui.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.biosur.app.ServiceLocator
+import cl.biosur.app.data.model.Resource
 import cl.biosur.app.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,8 +26,9 @@ class LoginViewModel : ViewModel() {
         _state.value = LoginState.Loading
         viewModelScope.launch {
             when (val r = repo.login(email, password)) {
-                is AuthRepository.LoginResult.Success -> _state.value = LoginState.Success(r.user.role)
-                is AuthRepository.LoginResult.Error -> _state.value = LoginState.Error(r.message)
+                is Resource.Success -> _state.value = LoginState.Success(r.data.role)
+                is Resource.Error -> _state.value = LoginState.Error(r.message)
+                Resource.Loading -> _state.value = LoginState.Loading
             }
         }
     }

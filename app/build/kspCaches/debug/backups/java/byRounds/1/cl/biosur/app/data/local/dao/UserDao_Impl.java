@@ -48,7 +48,7 @@ public final class UserDao_Impl implements UserDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `users` (`id`,`email`,`passwordHash`,`fullName`,`role`,`active`,`createdAt`) VALUES (nullif(?, 0),?,?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `users` (`id`,`email`,`passwordHash`,`fullName`,`phone`,`role`,`active`,`createdAt`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -58,17 +58,22 @@ public final class UserDao_Impl implements UserDao {
         statement.bindString(2, entity.getEmail());
         statement.bindString(3, entity.getPasswordHash());
         statement.bindString(4, entity.getFullName());
-        statement.bindString(5, entity.getRole());
+        if (entity.getPhone() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindString(5, entity.getPhone());
+        }
+        statement.bindString(6, entity.getRole());
         final int _tmp = entity.getActive() ? 1 : 0;
-        statement.bindLong(6, _tmp);
-        statement.bindLong(7, entity.getCreatedAt());
+        statement.bindLong(7, _tmp);
+        statement.bindLong(8, entity.getCreatedAt());
       }
     };
     this.__updateAdapterOfUserEntity = new EntityDeletionOrUpdateAdapter<UserEntity>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `users` SET `id` = ?,`email` = ?,`passwordHash` = ?,`fullName` = ?,`role` = ?,`active` = ?,`createdAt` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `users` SET `id` = ?,`email` = ?,`passwordHash` = ?,`fullName` = ?,`phone` = ?,`role` = ?,`active` = ?,`createdAt` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -78,11 +83,16 @@ public final class UserDao_Impl implements UserDao {
         statement.bindString(2, entity.getEmail());
         statement.bindString(3, entity.getPasswordHash());
         statement.bindString(4, entity.getFullName());
-        statement.bindString(5, entity.getRole());
+        if (entity.getPhone() == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindString(5, entity.getPhone());
+        }
+        statement.bindString(6, entity.getRole());
         final int _tmp = entity.getActive() ? 1 : 0;
-        statement.bindLong(6, _tmp);
-        statement.bindLong(7, entity.getCreatedAt());
-        statement.bindLong(8, entity.getId());
+        statement.bindLong(7, _tmp);
+        statement.bindLong(8, entity.getCreatedAt());
+        statement.bindLong(9, entity.getId());
       }
     };
     this.__preparedStmtOfSetActive = new SharedSQLiteStatement(__db) {
@@ -178,6 +188,7 @@ public final class UserDao_Impl implements UserDao {
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfPasswordHash = CursorUtil.getColumnIndexOrThrow(_cursor, "passwordHash");
           final int _cursorIndexOfFullName = CursorUtil.getColumnIndexOrThrow(_cursor, "fullName");
+          final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
           final int _cursorIndexOfRole = CursorUtil.getColumnIndexOrThrow(_cursor, "role");
           final int _cursorIndexOfActive = CursorUtil.getColumnIndexOrThrow(_cursor, "active");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
@@ -191,6 +202,12 @@ public final class UserDao_Impl implements UserDao {
             _tmpPasswordHash = _cursor.getString(_cursorIndexOfPasswordHash);
             final String _tmpFullName;
             _tmpFullName = _cursor.getString(_cursorIndexOfFullName);
+            final String _tmpPhone;
+            if (_cursor.isNull(_cursorIndexOfPhone)) {
+              _tmpPhone = null;
+            } else {
+              _tmpPhone = _cursor.getString(_cursorIndexOfPhone);
+            }
             final String _tmpRole;
             _tmpRole = _cursor.getString(_cursorIndexOfRole);
             final boolean _tmpActive;
@@ -199,7 +216,7 @@ public final class UserDao_Impl implements UserDao {
             _tmpActive = _tmp != 0;
             final long _tmpCreatedAt;
             _tmpCreatedAt = _cursor.getLong(_cursorIndexOfCreatedAt);
-            _result = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpRole,_tmpActive,_tmpCreatedAt);
+            _result = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpPhone,_tmpRole,_tmpActive,_tmpCreatedAt);
           } else {
             _result = null;
           }
@@ -229,6 +246,7 @@ public final class UserDao_Impl implements UserDao {
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfPasswordHash = CursorUtil.getColumnIndexOrThrow(_cursor, "passwordHash");
           final int _cursorIndexOfFullName = CursorUtil.getColumnIndexOrThrow(_cursor, "fullName");
+          final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
           final int _cursorIndexOfRole = CursorUtil.getColumnIndexOrThrow(_cursor, "role");
           final int _cursorIndexOfActive = CursorUtil.getColumnIndexOrThrow(_cursor, "active");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
@@ -242,6 +260,12 @@ public final class UserDao_Impl implements UserDao {
             _tmpPasswordHash = _cursor.getString(_cursorIndexOfPasswordHash);
             final String _tmpFullName;
             _tmpFullName = _cursor.getString(_cursorIndexOfFullName);
+            final String _tmpPhone;
+            if (_cursor.isNull(_cursorIndexOfPhone)) {
+              _tmpPhone = null;
+            } else {
+              _tmpPhone = _cursor.getString(_cursorIndexOfPhone);
+            }
             final String _tmpRole;
             _tmpRole = _cursor.getString(_cursorIndexOfRole);
             final boolean _tmpActive;
@@ -250,7 +274,7 @@ public final class UserDao_Impl implements UserDao {
             _tmpActive = _tmp != 0;
             final long _tmpCreatedAt;
             _tmpCreatedAt = _cursor.getLong(_cursorIndexOfCreatedAt);
-            _result = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpRole,_tmpActive,_tmpCreatedAt);
+            _result = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpPhone,_tmpRole,_tmpActive,_tmpCreatedAt);
           } else {
             _result = null;
           }
@@ -277,6 +301,7 @@ public final class UserDao_Impl implements UserDao {
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfPasswordHash = CursorUtil.getColumnIndexOrThrow(_cursor, "passwordHash");
           final int _cursorIndexOfFullName = CursorUtil.getColumnIndexOrThrow(_cursor, "fullName");
+          final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
           final int _cursorIndexOfRole = CursorUtil.getColumnIndexOrThrow(_cursor, "role");
           final int _cursorIndexOfActive = CursorUtil.getColumnIndexOrThrow(_cursor, "active");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
@@ -291,6 +316,12 @@ public final class UserDao_Impl implements UserDao {
             _tmpPasswordHash = _cursor.getString(_cursorIndexOfPasswordHash);
             final String _tmpFullName;
             _tmpFullName = _cursor.getString(_cursorIndexOfFullName);
+            final String _tmpPhone;
+            if (_cursor.isNull(_cursorIndexOfPhone)) {
+              _tmpPhone = null;
+            } else {
+              _tmpPhone = _cursor.getString(_cursorIndexOfPhone);
+            }
             final String _tmpRole;
             _tmpRole = _cursor.getString(_cursorIndexOfRole);
             final boolean _tmpActive;
@@ -299,7 +330,7 @@ public final class UserDao_Impl implements UserDao {
             _tmpActive = _tmp != 0;
             final long _tmpCreatedAt;
             _tmpCreatedAt = _cursor.getLong(_cursorIndexOfCreatedAt);
-            _item = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpRole,_tmpActive,_tmpCreatedAt);
+            _item = new UserEntity(_tmpId,_tmpEmail,_tmpPasswordHash,_tmpFullName,_tmpPhone,_tmpRole,_tmpActive,_tmpCreatedAt);
             _result.add(_item);
           }
           return _result;

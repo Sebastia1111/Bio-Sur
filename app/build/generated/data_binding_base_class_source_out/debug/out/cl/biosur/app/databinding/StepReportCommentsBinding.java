@@ -5,8 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import cl.biosur.app.R;
@@ -22,10 +24,19 @@ public final class StepReportCommentsBinding implements ViewBinding {
   @NonNull
   public final TextInputEditText commentsInput;
 
+  @NonNull
+  public final RecyclerView commentsMediaRecycler;
+
+  @NonNull
+  public final TextView tvNoMedia;
+
   private StepReportCommentsBinding(@NonNull ScrollView rootView,
-      @NonNull TextInputEditText commentsInput) {
+      @NonNull TextInputEditText commentsInput, @NonNull RecyclerView commentsMediaRecycler,
+      @NonNull TextView tvNoMedia) {
     this.rootView = rootView;
     this.commentsInput = commentsInput;
+    this.commentsMediaRecycler = commentsMediaRecycler;
+    this.tvNoMedia = tvNoMedia;
   }
 
   @Override
@@ -61,7 +72,20 @@ public final class StepReportCommentsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new StepReportCommentsBinding((ScrollView) rootView, commentsInput);
+      id = R.id.comments_media_recycler;
+      RecyclerView commentsMediaRecycler = ViewBindings.findChildViewById(rootView, id);
+      if (commentsMediaRecycler == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_no_media;
+      TextView tvNoMedia = ViewBindings.findChildViewById(rootView, id);
+      if (tvNoMedia == null) {
+        break missingId;
+      }
+
+      return new StepReportCommentsBinding((ScrollView) rootView, commentsInput,
+          commentsMediaRecycler, tvNoMedia);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

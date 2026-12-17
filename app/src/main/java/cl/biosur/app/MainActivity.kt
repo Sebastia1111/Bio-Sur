@@ -31,6 +31,15 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.setupWithNavController(navController)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            // Control de visibilidad de pestañas según el Rol (RBAC)
+            val menu = binding.bottomNav.menu
+            val role = SessionManager.currentRole()?.uppercase() ?: "SUPERVISOR"
+            val isCompanyOrAdmin = role == "COMPANY" || role == "ADMIN"
+            val isSupervisor = role == "SUPERVISOR"
+
+            menu.findItem(R.id.companyDashboardFragment)?.isVisible = isCompanyOrAdmin
+            menu.findItem(R.id.employeeListFragment)?.isVisible = isCompanyOrAdmin || isSupervisor
+
             when (destination.id) {
                 R.id.loginFragment,
                 R.id.reportFormFragment,

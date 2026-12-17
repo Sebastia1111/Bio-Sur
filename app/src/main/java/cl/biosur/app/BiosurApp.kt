@@ -57,6 +57,34 @@ class BiosurApp : Application() {
                         )
                     )
                 }
+
+                // Cuenta Operario
+                val opEmail = "operario@biosur.cl"
+                if (userDao.findByEmail(opEmail) == null) {
+                    val hash = SessionManager.hashPassword("biosur2024", opEmail)
+                    userDao.insert(
+                        UserEntity(
+                            email = opEmail,
+                            passwordHash = hash,
+                            fullName = "Operario Terreno",
+                            role = UserRole.OPERARIO.value
+                        )
+                    )
+                }
+
+                // Cuenta Cliente
+                val cliEmail = "cliente@biosur.cl"
+                if (userDao.findByEmail(cliEmail) == null) {
+                    val hash = SessionManager.hashPassword("biosur2024", cliEmail)
+                    userDao.insert(
+                        UserEntity(
+                            email = cliEmail,
+                            passwordHash = hash,
+                            fullName = "Cliente BIOSUR",
+                            role = UserRole.CLIENTE.value
+                        )
+                    )
+                }
             } catch (e: Throwable) {
                 e.printStackTrace()
             }

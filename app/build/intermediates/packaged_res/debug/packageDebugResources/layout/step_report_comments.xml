@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Step 6: Comentarios generales del trabajo -->
+<!-- Step 6: Comentarios generales del trabajo y evidencias -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -34,7 +34,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="6"
+                    android:minLines="4"
                     android:gravity="top|start" />
             </com.google.android.material.textfield.TextInputLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -42,10 +42,25 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:text="Observaciones finales, problemas encontrados, recomendaciones."
+            android:text="Evidencia fotográfica"
+            style="@style/TextAppearance.BIOSUR.Title"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_sm" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/comments_media_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <TextView
+            android:id="@+id/tv_no_media"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sin fotografías adjuntas"
             android:textColor="@color/text_hint"
-            android:textSize="@dimen/text_caption" />
+            android:textSize="@dimen/text_caption"
+            android:layout_marginTop="@dimen/spacing_xs" />
 
     </LinearLayout>
 </ScrollView>

@@ -17,7 +17,7 @@ object ServiceLocator {
     val externalApi by lazy { RetrofitClient.externalApi }
 
     val authRepository: AuthRepository by lazy {
-        AuthRepository(db.userDao(), api, cl.biosur.app.util.SessionManager)
+        AuthRepository(db.userDao(), api)
     }
 
     val employeeRepository: EmployeeRepository by lazy {

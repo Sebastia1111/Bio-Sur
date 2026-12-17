@@ -38,31 +38,37 @@
                 android:fontFamily="monospace"
                 android:lineSpacingExtra="4dp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_view_media"
-                style="@style/Widget.BIOSUR.Button.Secondary"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/btn_height"
-                android:layout_marginTop="@dimen/spacing_md"
-                android:text="Ver evidencias multimedia"
-                android:visibility="gone" />
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_md"
-                android:visibility="gone"
-                android:id="@+id/materials_card">
+                android:layout_marginTop="@dimen/spacing_md">
                 <LinearLayout
                     android:orientation="vertical"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/spacing_md">
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/report_field_materials"
-                        style="@style/TextAppearance.BIOSUR.Title" />
-                    <!-- TODO Compañero 3: RecyclerView con detalle de materiales -->
+                        android:text="Evidencia fotográfica"
+                        style="@style/TextAppearance.BIOSUR.Title"
+                        android:layout_marginBottom="@dimen/spacing_xs" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/detail_media_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_no_media"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sin fotografías adjuntas"
+                        android:textColor="@color/text_hint"
+                        android:textSize="@dimen/text_caption"
+                        android:layout_marginTop="@dimen/spacing_xs" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

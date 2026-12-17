@@ -8,7 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import cl.biosur.app.ServiceLocator
+import cl.biosur.app.data.local.relation.ReportWithDetails
 import cl.biosur.app.databinding.FragmentReportDetailBinding
 import cl.biosur.app.util.ExportManager
 import com.google.android.material.snackbar.Snackbar
@@ -25,6 +27,7 @@ class ReportDetailFragment : Fragment() {
     private var _binding: FragmentReportDetailBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ReportViewModel by viewModels()
+    private lateinit var mediaAdapter: MediaAdapter
 
     private val df = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale("es", "CL"))
 
@@ -44,6 +47,10 @@ class ReportDetailFragment : Fragment() {
         }
 
         binding.toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
+
+        mediaAdapter = MediaAdapter {}
+        binding.detailMediaRecycler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.detailMediaRecycler.adapter = mediaAdapter
 
         viewLifecycleOwner.lifecycleScope.launch {
             val report = withContext(Dispatchers.IO) {
@@ -69,9 +76,13 @@ class ReportDetailFragment : Fragment() {
         }
     }
 
-    private fun bindReport(report: cl.biosur.app.data.local.relation.ReportWithDetails) {
+    private fun bindReport(report: ReportWithDetails) {
         val r = report.report
         binding.toolbar.title = "Informe #${r.id}"
+
+        mediaAdapter.submitList(report.media)
+        binding.tvDetailNoMedia.visibility = if (report.media.isEmpty()) View.VISIBLE else View.GONE
+
         binding.detailSummary.text = buildString {
             append("• INFORMACIÓN GENERAL\n")
             append("Fecha del informe: ").append(df.format(Date(r.date))).append("\n")
@@ -114,17 +125,6 @@ class ReportDetailFragment : Fragment() {
             } else {
                 report.personnel.forEach { p ->
                     append("  - ${p.name} — ${p.functionInWork}\n")
-                }
-            }
-            append("\n")
-
-            append("• EVIDENCIAS MULTIMEDIA (${report.media.size})\n")
-            if (report.media.isEmpty()) {
-                append("  (Sin evidencias adjuntas)\n")
-            } else {
-                report.media.forEachIndexed { i, m ->
-                    val comment = if (!m.comment.isNullOrBlank()) ": ${m.comment}" else ""
-                    append("  ${i + 1}. [${m.type}]$comment\n")
                 }
             }
             append("\n")

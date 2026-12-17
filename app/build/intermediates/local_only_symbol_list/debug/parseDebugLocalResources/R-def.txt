@@ -90,12 +90,13 @@ id btn_pick_end
 id btn_pick_gallery
 id btn_pick_start
 id btn_take_photo
-id btn_view_media
 id cancel_button
 id chip_user_role
 id comments_input
+id comments_media_recycler
 id companyDashboardFragment
 id demo_hint
+id detail_media_recycler
 id detail_summary
 id email_input
 id email_layout
@@ -118,7 +119,6 @@ id location_text
 id loginFragment
 id login_button
 id login_card
-id materials_card
 id media_comment
 id media_empty
 id media_recycler
@@ -169,6 +169,8 @@ id stepper
 id sync_badge
 id toolbar
 id tv_db_status
+id tv_detail_no_media
+id tv_no_media
 id tv_user_email
 id tv_user_name
 layout activity_main
